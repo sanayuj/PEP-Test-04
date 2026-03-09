@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My QR Codes</title>
+</head>
+<body>
+
+<h2>My QR Codes</h2>
+
+<% if(qrList.length === 0){ %>
+   <p>No QR codes found</p>
+<% } %>
+
+<% qrList.forEach(qr => { %>
+
+<div style="border:1px solid #ccc; padding:20px; margin:20px;">
+
+    <img src="<%= qr.qrImage %>" width="150">
+
+    <p><strong>Text:</strong> <%= qr.text %></p>
+
+    <p><strong>Created:</strong> <%= qr.createdAt.toDateString() %></p>
+
+</div>
+
+<% }) %>
+
+<a href="/dashboard">Back</a>
+
+</body>
+</html>

@@ -90,3 +90,17 @@ try {
 }
 
 }
+
+
+
+module.exports.viewQRDetails = async (req, res) => {
+  try {
+
+    const qrList = await QRModel.find({ userId: req.user._id });
+
+    res.render("myQR", { qrList });
+
+  } catch (error) {
+    console.log(error);
+  }
+};

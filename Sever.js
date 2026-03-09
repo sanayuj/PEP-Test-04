@@ -36,6 +36,10 @@ app.get("/Generate",Auth,(req,res)=>{
     res.render("Generate")
 })
 
+app.get("/myqr",Auth,(req,res)=>{
+    res.render("myQR")
+})
+
 app.use("/", require("./Routes/userApi"));
 
 
