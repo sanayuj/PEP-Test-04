@@ -1,11 +1,12 @@
 const express = require("express");
 const { signup, login, generate } = require("../Controllers/userController");
+const Auth = require("../Middleware/Auth");
 const router = express.Router();
 
 router.post("/signup", signup);
 router.post("/login", login);
 
-router.post("/generate",generate)
+router.post("/generate",Auth,generate)
 
 
 

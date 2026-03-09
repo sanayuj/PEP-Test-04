@@ -2,6 +2,7 @@ const user = require("../Model.js/userModel");
 const jwt = require("jsonwebtoken");
 const bcrypt=require("bcrypt")
 const QRCodeG = require("qrcode");
+const QRModel=require("../Model.js/QRModel")
 
 const createToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRETE_KEY, {
@@ -71,6 +72,13 @@ module.exports.generate = async (req, res, next) => {
      
 try {
      const qrImage = await QRCodeG.toDataURL(data);
+      const newQR = new QRModel({
+      userId: req.user._id,   
+      text: data,
+      qrImage: qrImage
+    });
+
+    await newQR.save();
 
     res.render("showQR", {
       qr: qrImage,
