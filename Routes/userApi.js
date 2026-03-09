@@ -5,7 +5,7 @@ const router = express.Router();
 router.post("/signup", signup);
 router.post("/login", login);
 
-router.post("generate",generate)
+router.post("/generate",generate)
 
 
 
