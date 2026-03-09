@@ -1,5 +1,6 @@
 const user = require("../Model.js/userModel");
 const jwt = require("jsonwebtoken");
+const bcrypt=require("bcrypt")
 
 const createToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRETE_KEY, {
@@ -8,28 +9,21 @@ const createToken = (id) => {
 };
 
 module.exports.signup = async (req, res, next) => {
-  const { username, email, password, confirmPassword } = req.body;
+  const { name, email, password } = req.body;
 
   try {
     const existTrue = await user.findOne({ email: email });
     if (existTrue) {
      return res.json({ message: "This email is already exist", status: false });
     }
-    if(password!=confirmPassword){
-      return  res.json({message: "Password is not matching", status: false})
-    }
       const newMember = new user({
-        username: username,
+        username: name,
         email: email,
         password: password,
       });
       const userDetails = await newMember.save();
-      const token = createToken(newMember._id);
-      res.json({
-        message: "Signup successfully",
-        status: true,
-        token,
-      });
+
+       res.redirect("/");
     
   } catch (err) {
     console.log(err);
@@ -62,7 +56,8 @@ module.exports.login = async (req, res, next) => {
       throw Error("Incorrect Email");
     }
   } catch (error) {
-    const errors = handleErrors(error);
-    res.json({ errors, created: false });
+    console.log(error);
+    
+    res.json({ message:"Issue!", created: false });
   }
 };

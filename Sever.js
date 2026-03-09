@@ -1,4 +1,4 @@
-
+require("dotenv").config();
 const express = require("express");
 const app=express()
 const path=require("path")
@@ -6,9 +6,14 @@ const dbConnection=require("./Config/DBconfig")
 const cookieParser = require("cookie-parser");
 
 
-
-
 dbConnection.dbConnect()
+
+
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser());
+app.use(express.static(path.join(__dirname, "public")));
 
 
 app.set("view engine","ejs")
@@ -22,11 +27,7 @@ app.get("/signup",(req,res)=>{
     res.render("Signup")
 })
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser());
-app.use(express.static(path.join(__dirname, "public")));
-
+app.use("/", require("./Routes/userApi"));
 
 
 app.listen(4000,() => {
