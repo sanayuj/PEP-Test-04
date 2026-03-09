@@ -4,6 +4,7 @@ const app=express()
 const path=require("path")
 const dbConnection=require("./Config/DBconfig")
 const cookieParser = require("cookie-parser");
+const Auth = require("./Middleware/Auth");
 
 
 dbConnection.dbConnect()
@@ -25,6 +26,14 @@ app.get("/",(req,res)=>{
 
 app.get("/signup",(req,res)=>{
     res.render("Signup")
+})
+
+app.get("/Dashboard",Auth,(req,res)=>{
+    res.render("Dashboard")
+})
+
+app.get("/Generate",Auth,(req,res)=>{
+    res.render("Generate")
 })
 
 app.use("/", require("./Routes/userApi"));

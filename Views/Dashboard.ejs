@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+        body{
+            font-family: Arial;
+            background:#f4f4f4;
+            margin:0;
+        }
+
+        .navbar{
+            background:#333;
+            color:white;
+            padding:15px;
+            display:flex;
+            justify-content:space-between;
+        }
+
+        .container{
+            padding:40px;
+        }
+
+        .cardDiv{
+            background:white;
+            padding:20px;
+            margin-top:20px;
+            border-radius:8px;
+            box-shadow:0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        a{
+            color:rgb(182, 19, 19);
+            text-decoration:none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <h2>QRify Dashboard</h2>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="container">
+
+
+    <div class="cardDiv">
+        <h3>Create QR Code</h3>
+        <p>Generate new QR codes for URLs, WiFi, text and more.</p>
+        <a href="/generate">Generate QR</a>
+    </div>
+
+    <div class="cardDiv">
+        <h3>Your QR Codes</h3>
+        <p>View all your generated QR codes.</p>
+        <a href="/myqr">View QR Codes</a>
+    </div>
+
+</div>
+
+</body>
+</html>

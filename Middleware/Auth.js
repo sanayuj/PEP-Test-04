@@ -1,20 +1,18 @@
 const jwt = require("jsonwebtoken");
 
-const userModel = require("../Middleware/Auth");
+const userModel = require("../Model.js/userModel")
 
 module.exports = async (req, res, next) => {
   console.log("Inside of middleware !@@!!!!!!!");
   try {
     const token = req.cookies.jwtToken;
+    console.log(token,"TTTOOO");
+    
+    if (!token){
+         return res.redirect("/");
+    }
 
-    if (!token)
-      return res.json({
-        loginfail: true,
-        status: false,
-        message: "no auth token",
-      });
-
-    const decoded = jwt.verify(token, process.env.JWT_SECRETE_KEY);
+    const decoded = jwt.verify(token, "hi");
 
     const user = await userModel.findOne({ _id: decoded.id });
     if (!user)

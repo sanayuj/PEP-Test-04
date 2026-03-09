@@ -47,6 +47,7 @@ module.exports.login = async (req, res, next) => {
           maxAge:  7 * 24 * 60 * 60 * 1000,
           secure: false        
         });
+        res.redirect("/Dashboard")
         res.status(200).json({ user: customer, created: true, token });
       } else {
         console.log("auth completed!!!!!!");
@@ -61,3 +62,22 @@ module.exports.login = async (req, res, next) => {
     res.json({ message:"Issue!", created: false });
   }
 };
+
+
+module.exports.generate = async (req, res, next) => {
+     const { data } = req.body;
+    console.log(data,"DDAAAATTTAAAA!!!!");
+     
+try {
+     const qrImage = await QRCode.toDataURL(data);
+
+    res.render("showQR", {
+      qr: qrImage,
+      text: data
+    });
+} catch (error) {
+ console.log(error);
+    
+}
+
+}
